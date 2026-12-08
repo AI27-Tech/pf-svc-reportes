@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-08 11:28 — Prueba: reportes no se suscribe a `viaje.condicion_*` (SIN_SENAL, DEC-166)
+
+**Resumen:** nueva prueba que fija que `tiposViajeConProductor` no incluye `viaje.condicion_abierta` ni `viaje.condicion_cerrada`. Con `SIN_SENAL` (DEC-166, `operacion` v0.1.26) esos eventos ya tienen productor; `hecho_condicion` solo admite `INCIDENCIA` (CHECK) y el adaptador rechaza tipos sin proyección, así que `SIN_SENAL` no se proyecta ni contamina reportes. Sin cambio de comportamiento.\n\n**Archivos:** `suscripcion_condicion_test.go` (nuevo).
+
 ## 2026-11-20 14:04 — adopta `tracer.45`: estados del viaje sin la solicitud (ADR 38)
 
 **Para quién:** el panel interno y el `bff`, que consumen `reporteViajes` y `reporteEstados`. Con `tracer.45` el viaje ya no pasa por `SOLICITADO`, `RECHAZADO_POR_AI27` ni `RECHAZADO_POR_CLIENTE`, y `CANCELADO` se llama `CANCELADO_POR_CLIENTE`. Los reportes devuelven el `estado` tal como llega en `viaje.estado_cambiado`, así que ese es el nombre que verán los consumidores.
