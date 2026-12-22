@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-21 18:40 — README al estado real de `pf-rep-d`
+
+**Resumen:** el README seguía con las brechas contra `tracer.3` y decía que las rutas de reporte no se montaban. Se alinea con el código. Solo documentación.
+
+**Cambios:**
+- Agrega las rutas `/reportes/viajes` y `/reportes/estados` y `Consultas()`, y fija `tracer.45` y plataforma `v0.1.9`.
+- Corrige las proyecciones (consumidores `reportes` y `reportes-alcance`, `SIN_SENAL` fuera de `hecho_condicion`) y los 10 estados del viaje.
+- Reemplaza la tabla de brechas por los pendientes vigentes (R4, R5, R6, R8, R9, R11, R12) y agrega pruebas y CI (`REPORTES_TEST_DB`, `REPORTES_TECHO_FRESCURA`).
+
+**Archivos modificados:** `README.md`, `CHANGELOG.md`
+
 ## 2026-12-08 11:28 — Prueba: reportes no se suscribe a `viaje.condicion_*` (SIN_SENAL, DEC-166)
 
 **Resumen:** nueva prueba que fija que `tiposViajeConProductor` no incluye `viaje.condicion_abierta` ni `viaje.condicion_cerrada`. Con `SIN_SENAL` (DEC-166, `operacion` v0.1.26) esos eventos ya tienen productor; `hecho_condicion` solo admite `INCIDENCIA` (CHECK) y el adaptador rechaza tipos sin proyección, así que `SIN_SENAL` no se proyecta ni contamina reportes. Sin cambio de comportamiento.\n\n**Archivos:** `suscripcion_condicion_test.go` (nuevo).
